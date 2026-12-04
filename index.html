@@ -673,20 +673,21 @@
     const animationQueue = [];
     let isAnimating = false;
 
-    function enqueueWord(id, word, instant = false) {
-      if (displayedIds.has(id)) return;
-      displayedIds.add(id);
+function enqueueWord(id, word, instant = false) {
+   if (displayedIds.has(id)) return;
+   displayedIds.add(id);
 
-      const nextTile = tiles.find(t => !t.filled);
-      if (!nextTile) return;
+   const nextTile = tiles.find(t => !t.reserved && !t.filled);
+   if (!nextTile) return;
+   nextTile.reserved = true;
 
-      if (instant) {
-        fillTileImmediately(nextTile, word);
-      } else {
-        animationQueue.push({ tile: nextTile, word });
-        processAnimationQueue();
-      }
-    }
+   if (instant) {
+     fillTileImmediately(nextTile, word);
+   } else {
+     animationQueue.push({ tile: nextTile, word });
+     processAnimationQueue();
+   }
+ }
 
     function fillTileImmediately(tile, word) {
       tile.filled = true;
