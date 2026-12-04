@@ -597,7 +597,7 @@
       layer.innerHTML = '';
       tiles = [];
 
-      const R = 25; // Радиус шестиугольника (~125 плиток по всему Казахстану)
+      const R = 31; // Радиус шестиугольника (~125 плиток по всему Казахстану)
       const dx = R * Math.sqrt(3);
       const dy = R * 1.5;
 
@@ -633,38 +633,37 @@
       document.getElementById('total-count').textContent = tiles.length;
     }
 
-    function setTileText(tile, word) {
-      const clean = word.trim();
-      tile.textEl.innerHTML = '';
-      if (clean.length <= 10) {
-        tile.textEl.setAttribute('font-size', '9.5');
-        tile.textEl.textContent = clean;
-      } else if (clean.length <= 16) {
-        tile.textEl.setAttribute('font-size', '7.5');
-        tile.textEl.textContent = clean;
-      } else {
-        // Разбиваем длинную фразу на 2 строки внутри гексагона
-        const mid = Math.floor(clean.length / 2);
-        let splitIdx = clean.lastIndexOf(' ', mid);
-        if (splitIdx === -1) splitIdx = clean.indexOf(' ', mid);
-        const line1 = splitIdx !== -1 ? clean.slice(0, splitIdx) : clean.slice(0, 12);
-        const line2 = splitIdx !== -1 ? clean.slice(splitIdx + 1) : clean.slice(12);
+function setTileText(tile, word) {
+   const clean = word.trim();
+   tile.textEl.innerHTML = '';
+   if (clean.length <= 10) {
+     tile.textEl.setAttribute('font-size', '11.5');
+     tile.textEl.textContent = clean;
+   } else if (clean.length <= 16) {
+     tile.textEl.setAttribute('font-size', '9');
+     tile.textEl.textContent = clean;
+   } else {
+     const mid = Math.floor(clean.length / 2);
+     let splitIdx = clean.lastIndexOf(' ', mid);
+     if (splitIdx === -1) splitIdx = clean.indexOf(' ', mid);
+     const line1 = splitIdx !== -1 ? clean.slice(0, splitIdx) : clean.slice(0, 12);
+     const line2 = splitIdx !== -1 ? clean.slice(splitIdx + 1) : clean.slice(12);
 
-        tile.textEl.setAttribute('font-size', '6.8');
-        const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-        t1.setAttribute('x', tile.cx);
-        t1.setAttribute('dy', '-4');
-        t1.textContent = line1;
+     tile.textEl.setAttribute('font-size', '8');
+     const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+     t1.setAttribute('x', tile.cx);
+     t1.setAttribute('dy', '-4.5');
+     t1.textContent = line1;
 
-        const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-        t2.setAttribute('x', tile.cx);
-        t2.setAttribute('dy', '9');
-        t2.textContent = line2;
+     const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+     t2.setAttribute('x', tile.cx);
+     t2.setAttribute('dy', '10.5');
+     t2.textContent = line2;
 
-        tile.textEl.appendChild(t1);
-        tile.textEl.appendChild(t2);
-      }
-    }
+     tile.textEl.appendChild(t1);
+     tile.textEl.appendChild(t2);
+   }
+ }
 
     // =========================================================================
     // АНИМАЦИЯ ПРИЛЁТА СЛОВА НА ГЛАВНЫЙ ЭКРАН
