@@ -248,10 +248,9 @@
       position: relative;
     }
 
-    /* Жёсткий контейнер 1000:560 — гарантирует 100% совпадение стикеров и контура РК */
     #map-wrapper {
       position: relative;
-      width: min(94vw, calc(79vh * (1000 / 560)));
+      width: min(94vw, calc(80vh * (1000 / 560)));
       aspect-ratio: 1000 / 560;
       margin: auto;
     }
@@ -260,7 +259,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 0 28px rgba(0, 175, 202, 0.32));
+      filter: drop-shadow(0 0 32px rgba(0, 175, 202, 0.36));
     }
 
     #stickers-overlay {
@@ -269,12 +268,12 @@
       pointer-events: none;
     }
 
-    /* Компактный стикер, пропорциональный карте */
+    /* Стикер с адаптацией размера шрифта без разрыва слов */
     .sticker {
       position: absolute;
-      width: 6.5%;
+      width: 7.4%;
       min-height: 6.2%;
-      padding: 4px 3px;
+      padding: 4px 4px;
       border-radius: 3px;
       border-bottom-right-radius: 10px 5px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -283,11 +282,12 @@
       align-items: center;
       text-align: center;
       font-family: 'Caveat', cursive, sans-serif;
-      font-size: clamp(10px, 0.95vw, 15px);
       font-weight: 700;
-      line-height: 0.95;
+      line-height: 0.92;
       color: #0b1e36;
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: none;
       transform: translate(-50%, -50%) scale(0) rotate(var(--rot));
       opacity: 0;
       transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
@@ -306,9 +306,9 @@
       top: -4px;
       left: 50%;
       transform: translateX(-50%) rotate(-2deg);
-      width: 38%;
+      width: 36%;
       height: 7px;
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.45);
       border-left: 1px dashed rgba(0, 0, 0, 0.12);
       border-right: 1px dashed rgba(0, 0, 0, 0.12);
     }
@@ -358,8 +358,8 @@
     /* Блок QR-кода */
     .qr-floating-box {
       position: absolute;
-      bottom: 20px;
-      left: 28px;
+      bottom: 18px;
+      left: 24px;
       background: rgba(11, 28, 52, 0.95);
       border: 2px solid var(--kz-blue);
       border-radius: 18px;
@@ -519,23 +519,21 @@
         <svg id="kz-map-bg" viewBox="0 0 1000 560" preserveAspectRatio="none">
           <defs>
             <linearGradient id="kzMapFill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00afca" stop-opacity="0.22" />
-              <stop offset="50%" stop-color="#007791" stop-opacity="0.14" />
-              <stop offset="100%" stop-color="#fec50c" stop-opacity="0.18" />
+              <stop offset="0%" stop-color="#00afca" stop-opacity="0.28" />
+              <stop offset="50%" stop-color="#006d85" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#fec50c" stop-opacity="0.22" />
             </linearGradient>
-            <pattern id="kzGridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0, 175, 202, 0.16)" stroke-width="1" />
+            <pattern id="kzGridPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56, 232, 255, 0.14)" stroke-width="1" />
             </pattern>
             <clipPath id="kzClipPath">
               <path id="kz-clip-shape" />
             </clipPath>
           </defs>
-          <!-- Заливка и координатная сетка строго внутри границ Казахстана -->
           <path id="kz-base-path" fill="url(#kzMapFill)" />
           <rect width="1000" height="560" fill="url(#kzGridPattern)" clip-path="url(#kzClipPath)" />
-          <!-- Двойной контур для чёткой читаемости силуэта из зала -->
-          <path id="kz-outer-glow" fill="none" stroke="rgba(0, 175, 202, 0.35)" stroke-width="8" stroke-linejoin="round" />
-          <path id="kz-border-path" fill="none" stroke="#38d9f5" stroke-width="2.5" stroke-linejoin="round" />
+          <path id="kz-outer-glow" fill="none" stroke="rgba(0, 175, 202, 0.35)" stroke-width="9" stroke-linejoin="round" />
+          <path id="kz-border-path" fill="none" stroke="#4be8ff" stroke-width="2.6" stroke-linejoin="round" />
         </svg>
         <div id="stickers-overlay"></div>
       </div>
@@ -627,35 +625,64 @@
     }
 
     // =========================================================================
-    // ТОЧНЫЙ ГЕОГРАФИЧЕСКИЙ КОНТУР КАЗАХСТАНА (1000 x 560)
+    // ДЕТАЛЬНЫЙ КОНТУР КАЗАХСТАНА (152 ТОЧКИ ПО ВАШЕМУ ПРИМЕРУ MAP.PNG)
     // =========================================================================
-    const KZ_POLYGON = [
-      // Северо-запад (Уральск / Прикаспийская низменность)
-      [84, 198], [94, 178], [118, 162], [146, 164], [166, 178],
-      // Северная дуга (Актобе — Костанай — Петропавловск — Павлодар)
-      [192, 166], [222, 166], [254, 174], [286, 168], [312, 148],
-      [344, 152], [376, 148], [396, 126], [422, 104], [454, 96],
-      [486, 86], [518, 86], [542, 66], [572, 58], [604, 70],
-      [632, 92], [664, 98], [698, 118], [736, 122], [766, 148],
-      [802, 174], [836, 198], [868, 224],
-      // Восток (Алтай / Катон-Карагай / Зайсан)
-      [902, 236], [922, 254], [948, 266], [954, 286], [926, 304],
-      [892, 312], [864, 324], [828, 330], [792, 326],
-      // Юго-восток (Джунгарские ворота — Алаколь — Хан-Тенгри)
-      [764, 336], [774, 356], [754, 364], [742, 382], [718, 388],
-      [696, 404], [704, 426], [692, 446],
+    const RAW_KZ_CONTOUR = [
+      // Запад и Северо-Запад (Прикаспий — Уральск — Актобе)
+      [33, 495], [38, 476], [35, 456], [48, 443], [63, 445], [72, 456],
+      [77, 444], [74, 427], [87, 422], [95, 405], [106, 393], [118, 392],
+      [123, 404], [135, 404], [148, 395], [164, 397], [178, 406], [193, 412],
+      [199, 425], [205, 424], [207, 412], [225, 412], [237, 417], [245, 407],
+      [258, 406], [270, 413], [282, 408], [297, 416], [308, 422], [318, 422],
+      // Выступ Костанайской области
+      [328, 416], [337, 417], [339, 404], [335, 392], [320, 385], [312, 378],
+      [315, 366], [324, 355], [322, 344], [336, 342], [342, 333], [329, 329],
+      [313, 327], [311, 314], [318, 309], [331, 312], [342, 310],
+      // Северная дуга (Костанай — Петропавловск — Павлодар)
+      [352, 300], [366, 294], [379, 296], [384, 287], [398, 288], [405, 286],
+      [405, 274], [422, 267], [438, 260], [452, 256], [464, 255], [465, 247],
+      [482, 243], [495, 245], [506, 251], [515, 245], [522, 255], [526, 268],
+      [522, 282], [528, 287], [542, 283], [548, 273], [555, 273], [557, 284],
+      [569, 287], [572, 281], [582, 285], [587, 295], [594, 297], [594, 288],
+      [607, 289], [613, 297], [619, 285], [632, 272], [646, 265], [656, 264],
+      [655, 274], [652, 282], [663, 292], [678, 300], [693, 312], [704, 328],
+      // Прииртышье и Алтай (Семей — Усть-Каменогорск — Катон-Карагай)
+      [714, 346], [726, 365], [737, 376], [747, 381], [756, 378], [756, 369],
+      [767, 369], [773, 377], [783, 380], [791, 372], [801, 377], [815, 374],
+      [832, 373], [840, 381], [843, 391], [854, 392], [863, 396], [866, 408],
+      [878, 412], [892, 412], [904, 404], [912, 407], [908, 417], [916, 422],
+      [922, 426], [910, 434], [907, 444], [900, 452], [900, 466], [903, 480],
+      [899, 493], [890, 500], [874, 498], [857, 495], [844, 493],
+      // Зайсан — Джунгарские ворота — Хан-Тенгри
+      [842, 506], [839, 520], [839, 534], [841, 545], [849, 552], [844, 557],
+      [827, 561], [808, 564], [795, 568], [796, 575], [807, 581], [808, 591],
+      [803, 600], [811, 610], [815, 622], [816, 636], [814, 650], [808, 654],
+      [797, 646], [785, 636], [772, 631],
       // Юг (Алматы — Тараз — Шымкент — Сарыагаш)
-      [668, 444], [625, 450], [585, 456], [548, 460], [518, 454],
-      [488, 456], [465, 464], [462, 486], [442, 492], [422, 474],
-      [424, 444], [408, 424], [375, 418], [348, 396],
-      // Аральское море и плато Устюрт
-      [315, 396], [292, 386], [296, 362], [278, 355], [265, 378],
-      [228, 378], [215, 405], [145, 405],
-      // Юго-запад и побережье Каспия (Мангыстау — Бузачи — Атыrau)
-      [122, 424], [102, 416], [84, 394], [88, 372], [72, 356],
-      [78, 342], [102, 332], [112, 312], [98, 294], [76, 298],
-      [54, 282], [64, 260], [48, 242], [55, 222], [78, 212]
+      [758, 630], [746, 635], [732, 637], [718, 634], [706, 638], [692, 635],
+      [678, 632], [665, 636], [666, 646], [665, 653], [646, 653], [627, 654],
+      [613, 653], [601, 658], [591, 667], [583, 682], [577, 697], [569, 705],
+      [556, 704], [542, 702], [528, 701], [520, 692], [511, 682], [499, 678],
+      [494, 667], [492, 653], [484, 642], [475, 631], [463, 624], [447, 621],
+      [427, 621], [407, 625], [389, 625], [374, 619], [361, 608], [348, 595],
+      // Аральское море — Кызылкум — плато Устюрт
+      [334, 586], [325, 584], [261, 596], [282, 706],
+      // Мангыстау и побережье Каспийского моря
+      [266, 694], [246, 685], [225, 681], [209, 684], [196, 692], [193, 682],
+      [195, 669], [183, 662], [169, 658], [161, 652], [162, 639], [151, 633],
+      [136, 626], [127, 617], [137, 611], [152, 610], [163, 604], [156, 597],
+      [146, 594], [152, 586], [168, 584], [183, 588], [198, 591], [197, 585],
+      [185, 581], [183, 573], [191, 565], [194, 554], [189, 545], [176, 543],
+      [164, 543], [152, 535], [141, 534], [130, 542], [121, 552], [110, 557],
+      [95, 556], [82, 550], [78, 544], [86, 536], [82, 526], [70, 517],
+      [56, 514], [46, 504], [35, 496]
     ];
+
+    // Масштабируем контур в viewBox 1000x560 с сохранением исходных пропорций
+    const KZ_POLYGON = RAW_KZ_CONTOUR.map(([x, y]) => [
+      Number((35 + ((x - 33) / 889) * 930).toFixed(1)),
+      Number((36 + ((y - 243) / 463) * 488).toFixed(1))
+    ]);
 
     function renderKazakhstanSvgShape() {
       const d = KZ_POLYGON.map((pt, idx) => `${idx === 0 ? 'M' : 'L'}${pt[0]} ${pt[1]}`).join(' ') + ' Z';
@@ -676,7 +703,6 @@
       return inside;
     }
 
-    // Проверяем, что точка и её отступы лежат строго внутри границ страны
     function isInsideWithMargin(x, y, marginX, marginY) {
       return isPointInPolygon(x, y, KZ_POLYGON) &&
              isPointInPolygon(x - marginX, y, KZ_POLYGON) &&
@@ -693,20 +719,20 @@
       overlay.innerHTML = '';
       stickerSpots = [];
 
-      // Шахматная сетка с лёгким смещением — даёт ~98-102 аккуратных места внутри контура
+      // Равномерная сетка даёт ~100 мест строго внутри границ Казахстана
       const stepX = 56;
-      const stepY = 36;
+      const stepY = 40;
       let row = 0;
 
-      for (let y = 72; y <= 485; y += stepY) {
+      for (let y = 55; y <= 510; y += stepY) {
         const rowShift = (row % 2 === 1) ? stepX * 0.5 : 0;
-        for (let x = 62 + rowShift; x <= 945; x += stepX) {
+        for (let x = 55 + rowShift; x <= 955; x += stepX) {
           const jitterX = (Math.random() - 0.5) * 14;
           const jitterY = (Math.random() - 0.5) * 10;
           const finalX = x + jitterX;
           const finalY = y + jitterY;
 
-          if (isInsideWithMargin(finalX, finalY, 18, 13)) {
+          if (isInsideWithMargin(finalX, finalY, 20, 14)) {
             stickerSpots.push({
               x: finalX,
               y: finalY,
@@ -719,9 +745,26 @@
         row++;
       }
 
-      // Перемешиваем порядок появления, чтобы карта зажигалась по всей территории страны
       stickerSpots.sort(() => Math.random() - 0.5);
       document.getElementById('total-count').textContent = stickerSpots.length;
+    }
+
+    // Оформление текста стикера без разрыва слов посередине
+    function styleStickerContent(el, word) {
+      const clean = word.trim();
+      el.textContent = clean;
+      const len = clean.length;
+
+      if (clean.includes(' ')) {
+        el.style.whiteSpace = 'normal';
+        el.style.fontSize = len > 16 ? 'clamp(9px, 0.78vw, 12px)' : 'clamp(10px, 0.88vw, 13.5px)';
+      } else {
+        el.style.whiteSpace = 'nowrap';
+        if (len <= 9) el.style.fontSize = 'clamp(11.5px, 1.02vw, 16px)';
+        else if (len <= 12) el.style.fontSize = 'clamp(10px, 0.88vw, 14px)';
+        else if (len <= 15) el.style.fontSize = 'clamp(8.5px, 0.74vw, 12px)';
+        else el.style.fontSize = 'clamp(7.5px, 0.64vw, 10.5px)';
+      }
     }
 
     // =========================================================================
@@ -753,7 +796,7 @@
 
       const sticker = document.createElement('div');
       sticker.className = 'sticker appeared';
-      sticker.textContent = word;
+      styleStickerContent(sticker, word);
       sticker.style.left = `${(spot.x / 1000) * 100}%`;
       sticker.style.top = `${(spot.y / 560) * 100}%`;
 
@@ -792,7 +835,6 @@
       const holdTime = speedUp ? 350 : 950;
 
       setTimeout(() => {
-        // Привязываем цель полёта строго к #map-wrapper
         const mapRect = document.getElementById('map-wrapper').getBoundingClientRect();
         const targetX = mapRect.left + (spot.x / 1000) * mapRect.width;
         const targetY = mapRect.top + (spot.y / 560) * mapRect.height;
@@ -807,7 +849,7 @@
 
           const sticker = document.createElement('div');
           sticker.className = 'sticker';
-          sticker.textContent = word;
+          styleStickerContent(sticker, word);
           sticker.style.left = `${(spot.x / 1000) * 100}%`;
           sticker.style.top = `${(spot.y / 560) * 100}%`;
 
