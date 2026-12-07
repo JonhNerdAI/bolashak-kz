@@ -270,31 +270,32 @@
 
     /* Стикер с адаптацией размера шрифта без разрыва слов */
 .sticker {
-      position: absolute;
-      width: 10.4%;
-      min-height: 8.6%;
-      padding: 6px 6px;
-      border-radius: 4px;
-      border-bottom-right-radius: 12px 6px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      font-family: 'Caveat', cursive, sans-serif;
-      font-weight: 700;
-      line-height: 0.92;
-      color: #0b1e36;
-      word-break: normal;
-      overflow-wrap: normal;
-      hyphens: none;
-      transform: translate(-50%, -50%) scale(0) rotate(var(--rot));
-      opacity: 0;
-      transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
-      background: var(--bg);
-      z-index: 2;
-    }
+   position: absolute;
+   width: 11.4%;
+   aspect-ratio: 1.18 / 1;
+   padding: 4px 3px;
+   border-radius: 4px;
+   border-bottom-right-radius: 14px 7px;
+   border: 1px solid rgba(255, 255, 255, 0.5);
+   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   text-align: center;
+   font-family: 'Caveat', cursive, sans-serif;
+   font-weight: 700;
+   line-height: 0.88;
+   color: #0b1e36;
+   white-space: normal;
+   word-break: normal;
+   overflow-wrap: break-word;
+   overflow: hidden;
+   transform: translate(-50%, -50%) scale(0) rotate(var(--rot));
+   opacity: 0;
+   transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
+   background: var(--bg);
+   z-index: 2;
+ }
 
     .sticker.appeared {
       transform: translate(-50%, -50%) scale(1) rotate(var(--rot));
@@ -750,22 +751,22 @@ function buildStickersLayout() {
     }
 
     // Автоматический подбор размера шрифта строго под ширину и высоту карточки
-    function styleStickerContent(el, word) {
-      const clean = word.trim();
-      el.textContent = clean;
+function styleStickerContent(el, word) {
+   const clean = word.trim();
+   el.textContent = clean;
 
-      const boxWidth = el.clientWidth || 90;
-      let fontSize = Math.round(boxWidth * 0.27);
-      el.style.fontSize = fontSize + 'px';
+   const boxWidth = el.clientWidth || 110;
+   let fontSize = Math.round(boxWidth * 0.42);
+   el.style.fontSize = fontSize + 'px';
 
-      const maxW = el.clientWidth - 10;
-      const maxH = el.clientHeight - 10;
+   const maxW = el.clientWidth - 4;
+   const maxH = el.clientHeight - 4;
 
-      while ((el.scrollWidth > maxW || el.scrollHeight > maxH) && fontSize > 10) {
-        fontSize -= 1;
-        el.style.fontSize = fontSize + 'px';
-      }
-    }
+   while ((el.scrollWidth > maxW || el.scrollHeight > maxH) && fontSize > 12) {
+     fontSize -= 1;
+     el.style.fontSize = fontSize + 'px';
+   }
+ }
 
     // =========================================================================
     // ОЧЕРЕДЬ АНИМАЦИИ И ПОЛЁТА СТИКЕРОВ
