@@ -269,14 +269,15 @@
     }
 
     /* Стикер с адаптацией размера шрифта без разрыва слов */
-    .sticker {
+.sticker {
       position: absolute;
-      width: 7.4%;
-      min-height: 6.2%;
-      padding: 4px 4px;
-      border-radius: 3px;
-      border-bottom-right-radius: 10px 5px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
+      width: 10.4%;
+      min-height: 8.6%;
+      padding: 6px 6px;
+      border-radius: 4px;
+      border-bottom-right-radius: 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -713,26 +714,26 @@
 
     let stickerSpots = [];
 
-    function buildStickersLayout() {
+function buildStickersLayout() {
       renderKazakhstanSvgShape();
       const overlay = document.getElementById('stickers-overlay');
       overlay.innerHTML = '';
       stickerSpots = [];
 
-      // Равномерная сетка даёт ~100 мест строго внутри границ Казахстана
-      const stepX = 56;
-      const stepY = 40;
+      // Сетка под крупные стикеры (~75–80 мест внутри границ Казахстана)
+      const stepX = 64;
+      const stepY = 45;
       let row = 0;
 
-      for (let y = 55; y <= 510; y += stepY) {
+      for (let y = 58; y <= 505; y += stepY) {
         const rowShift = (row % 2 === 1) ? stepX * 0.5 : 0;
-        for (let x = 55 + rowShift; x <= 955; x += stepX) {
+        for (let x = 58 + rowShift; x <= 950; x += stepX) {
           const jitterX = (Math.random() - 0.5) * 14;
           const jitterY = (Math.random() - 0.5) * 10;
           const finalX = x + jitterX;
           const finalY = y + jitterY;
 
-          if (isInsideWithMargin(finalX, finalY, 20, 14)) {
+          if (isInsideWithMargin(finalX, finalY, 26, 17)) {
             stickerSpots.push({
               x: finalX,
               y: finalY,
@@ -749,7 +750,7 @@
       document.getElementById('total-count').textContent = stickerSpots.length;
     }
 
-    // Оформление текста стикера без разрыва слов посередине
+    // Оформление крупного текста стикера без разрыва слов посередине
     function styleStickerContent(el, word) {
       const clean = word.trim();
       el.textContent = clean;
@@ -757,13 +758,13 @@
 
       if (clean.includes(' ')) {
         el.style.whiteSpace = 'normal';
-        el.style.fontSize = len > 16 ? 'clamp(9px, 0.78vw, 12px)' : 'clamp(10px, 0.88vw, 13.5px)';
+        el.style.fontSize = len > 16 ? 'clamp(13px, 1.15vw, 19px)' : 'clamp(15px, 1.3vw, 22px)';
       } else {
         el.style.whiteSpace = 'nowrap';
-        if (len <= 9) el.style.fontSize = 'clamp(11.5px, 1.02vw, 16px)';
-        else if (len <= 12) el.style.fontSize = 'clamp(10px, 0.88vw, 14px)';
-        else if (len <= 15) el.style.fontSize = 'clamp(8.5px, 0.74vw, 12px)';
-        else el.style.fontSize = 'clamp(7.5px, 0.64vw, 10.5px)';
+        if (len <= 9) el.style.fontSize = 'clamp(17px, 1.55vw, 26px)';
+        else if (len <= 12) el.style.fontSize = 'clamp(15px, 1.32vw, 22px)';
+        else if (len <= 15) el.style.fontSize = 'clamp(12.5px, 1.12vw, 19px)';
+        else el.style.fontSize = 'clamp(11px, 0.96vw, 16px)';
       }
     }
 
