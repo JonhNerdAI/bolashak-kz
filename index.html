@@ -6,13 +6,13 @@
   <title>Болашақ Қазақстан — Карта стикеров</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --bg-dark: #0a1424;
-      --bg-panel: rgba(13, 31, 56, 0.85);
+      --bg-dark: #071324;
+      --bg-panel: rgba(11, 28, 52, 0.88);
       --kz-blue: #00afca;
       --kz-gold: #fec50c;
       --kz-gold-glow: rgba(254, 197, 12, 0.65);
@@ -30,7 +30,7 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 20%, #112a4c 0%, var(--bg-dark) 80%);
+      background: radial-gradient(circle at 50% 25%, #0f294a 0%, var(--bg-dark) 80%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
@@ -176,7 +176,7 @@
       min-height: 20px;
     }
 
-    /* ================= ГЛАВНЫЙ ЭКРАН ЗАЛА (СТИКЕРЫ) ================= */
+    /* ================= ГЛАВНЫЙ ЭКРАН ЗАЛА (КАРТА СО СТИКЕРАМИ) ================= */
     #screen-view {
       width: 100vw;
       height: 100vh;
@@ -184,7 +184,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 36px;
+      padding: 18px 28px;
       position: relative;
     }
 
@@ -192,11 +192,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       z-index: 50;
     }
 
     .screen-title h1 {
-      font-size: clamp(22px, 2.3vw, 38px);
+      font-size: clamp(20px, 2.2vw, 36px);
       font-weight: 900;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -206,32 +207,35 @@
     }
 
     .screen-title p {
-      font-size: clamp(14px, 1.2vw, 18px);
+      font-size: clamp(13px, 1.15vw, 18px);
       color: var(--kz-blue);
       font-weight: 600;
       margin-top: 4px;
     }
 
     .stats-pill {
+      flex-shrink: 0;
       background: rgba(11, 28, 52, 0.95);
       border: 2px solid var(--kz-blue);
-      padding: 12px 24px;
+      padding: 10px 20px;
       border-radius: 16px;
       text-align: right;
-      box-shadow: 0 0 25px rgba(0, 175, 202, 0.2);
+      box-shadow: 0 0 25px rgba(0, 175, 202, 0.25);
     }
 
     .stats-pill .count {
-      font-size: clamp(22px, 2vw, 34px);
+      font-size: clamp(20px, 1.9vw, 32px);
       font-weight: 900;
       color: var(--kz-gold);
+      white-space: nowrap;
     }
 
     .stats-pill .label {
       font-size: 11px;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
     .map-stage {
@@ -239,54 +243,56 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
       width: 100%;
-      height: 100%;
+      min-height: 0;
+      position: relative;
     }
 
-    /* Силуэт Казахстана на заднем плане */
+    /* Жёсткий контейнер 1000:560 — гарантирует 100% совпадение стикеров и контура РК */
+    #map-wrapper {
+      position: relative;
+      width: min(94vw, calc(79vh * (1000 / 560)));
+      aspect-ratio: 1000 / 560;
+      margin: auto;
+    }
+
     #kz-map-bg {
       width: 100%;
       height: 100%;
-      max-height: 76vh;
-      fill: rgba(0, 175, 202, 0.03);
-      stroke: rgba(0, 175, 202, 0.22);
-      stroke-width: 2;
-      filter: drop-shadow(0 0 40px rgba(0, 175, 202, 0.1));
+      display: block;
+      filter: drop-shadow(0 0 28px rgba(0, 175, 202, 0.32));
     }
 
-    /* Интерактивный контейнер поверх карты */
     #stickers-overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       pointer-events: none;
     }
 
-    /* Стиль стикера */
+    /* Компактный стикер, пропорциональный карте */
     .sticker {
       position: absolute;
-      width: clamp(75px, 7.5vw, 115px);
-      min-height: clamp(55px, 6vw, 95px);
-      padding: 10px 8px;
+      width: 6.5%;
+      min-height: 6.2%;
+      padding: 4px 3px;
       border-radius: 3px;
-      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+      border-bottom-right-radius: 10px 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
       display: flex;
       justify-content: center;
       align-items: center;
       text-align: center;
       font-family: 'Caveat', cursive, sans-serif;
-      font-size: clamp(13px, 1.1vw, 20px);
+      font-size: clamp(10px, 0.95vw, 15px);
       font-weight: 700;
-      line-height: 1.1;
-      color: #112a4c;
+      line-height: 0.95;
+      color: #0b1e36;
+      word-break: break-word;
       transform: translate(-50%, -50%) scale(0) rotate(var(--rot));
       opacity: 0;
-      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+      transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
       background: var(--bg);
-      border-bottom-right-radius: 12px 6px;
+      z-index: 2;
     }
 
     .sticker.appeared {
@@ -294,78 +300,74 @@
       opacity: 1;
     }
 
-    /* Небольшой скотч/булавка сверху */
     .sticker::before {
       content: '';
       position: absolute;
-      top: -6px;
+      top: -4px;
       left: 50%;
-      transform: translateX(-50%) rotate(-3deg);
-      width: 32px;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      border-left: 1px dashed rgba(0,0,0,0.1);
-      border-right: 1px dashed rgba(0,0,0,0.1);
+      transform: translateX(-50%) rotate(-2deg);
+      width: 38%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.42);
+      border-left: 1px dashed rgba(0, 0, 0, 0.12);
+      border-right: 1px dashed rgba(0, 0, 0, 0.12);
     }
 
-    /* Эффект полета крупного стикера по центру */
+    /* Крупный летящий стикер в центре экрана перед посадкой на карту */
     .flying-sticker {
       position: fixed;
       left: 50%;
       top: 50%;
-      transform: translate(-50%, -50%) scale(0.3) rotate(-15deg);
+      transform: translate(-50%, -50%) scale(0.3) rotate(-12deg);
       background: var(--bg);
-      border: 1px solid rgba(0,0,0,0.15);
-      color: #112a4c;
-      padding: 34px 24px;
-      width: min(340px, 70vw);
-      min-height: min(240px, 50vh);
-      border-radius: 4px;
-      border-bottom-right-radius: 40px 15px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      color: #0b1e36;
+      padding: 28px 22px;
+      width: min(300px, 65vw);
+      min-height: min(210px, 40vh);
+      border-radius: 6px;
+      border-bottom-right-radius: 36px 14px;
       font-family: 'Caveat', cursive, sans-serif;
-      font-size: clamp(28px, 4.5vw, 62px);
+      font-size: clamp(30px, 4vw, 56px);
       font-weight: 700;
       text-align: center;
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 10px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), 0 0 40px var(--kz-gold-glow);
       z-index: 100;
       pointer-events: none;
       opacity: 0;
-      transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1),
-                  left 0.75s cubic-bezier(0.25, 1, 0.5, 1),
-                  top 0.75s cubic-bezier(0.25, 1, 0.5, 1),
+      transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+                  left 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+                  top 0.7s cubic-bezier(0.25, 1, 0.5, 1),
                   opacity 0.3s ease;
     }
 
     .flying-sticker::before {
       content: '';
       position: absolute;
-      top: -14px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%) rotate(-1deg);
-      width: 100px;
-      height: 30px;
-      background: rgba(255, 255, 255, 0.35);
-      border-left: 1px dashed rgba(0,0,0,0.1);
-      border-right: 1px dashed rgba(0,0,0,0.1);
+      width: 90px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.45);
     }
 
-    /* Контейнер QR-кода */
+    /* Блок QR-кода */
     .qr-floating-box {
       position: absolute;
-      bottom: 24px;
-      left: 36px;
+      bottom: 20px;
+      left: 28px;
       background: rgba(11, 28, 52, 0.95);
       border: 2px solid var(--kz-blue);
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 12px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      gap: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
       z-index: 60;
       transition: opacity 0.4s, transform 0.4s;
     }
@@ -378,35 +380,35 @@
 
     #qrcode-container {
       background: #ffffff;
-      padding: 8px;
-      border-radius: 12px;
+      padding: 7px;
+      border-radius: 10px;
       line-height: 0;
     }
 
     .qr-info h3 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--kz-gold);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .qr-info p {
-      font-size: 13px;
+      font-size: 12px;
       color: #e2f1ff;
-      max-width: 195px;
-      line-height: 1.35;
+      max-width: 175px;
+      line-height: 1.3;
     }
 
     #finale-banner {
       position: absolute;
-      bottom: 26px;
-      right: 36px;
-      background: linear-gradient(135deg, rgba(254, 197, 12, 0.95), rgba(255, 166, 0, 0.95));
+      bottom: 22px;
+      right: 28px;
+      background: linear-gradient(135deg, rgba(254, 197, 12, 0.96), rgba(255, 166, 0, 0.96));
       color: #050f1e;
-      padding: 18px 28px;
-      border-radius: 20px;
-      font-weight: 950;
-      font-size: clamp(16px, 1.5vw, 22px);
+      padding: 16px 24px;
+      border-radius: 18px;
+      font-weight: 900;
+      font-size: clamp(15px, 1.4vw, 20px);
       box-shadow: 0 0 45px var(--kz-gold-glow);
       animation: pulseGlow 2s infinite alternate;
       z-index: 55;
@@ -499,33 +501,51 @@
     </div>
   </section>
 
-  <!-- 2. ГЛАВНЫЙ ЭКРАН ЗАЛА (СТИКЕРЫ) -->
+  <!-- 2. ГЛАВНЫЙ ЭКРАН ЗАЛА (КАРТА СО СТИКЕРАМИ) -->
   <section id="screen-view" class="hidden">
     <div class="screen-header">
       <div class="screen-title">
         <h1>Болашақ Қазақстан • Будущее Казахстана</h1>
-        <p>«Я хочу видеть Казахстан будущего…» — стикеры на карте</p>
+        <p>«Я хочу видеть Казахстан будущего…» — интерактивная карта стикеров</p>
       </div>
       <div class="stats-pill">
         <div class="count"><span id="filled-count">0</span> / <span id="total-count">100</span></div>
-        <div class="label">Ориентиров на карте</div>
+        <div class="label">Стикеров на карте</div>
       </div>
     </div>
 
     <div class="map-stage">
-      <!-- Фоновая SVG-карта Казахстана -->
-      <svg id="kz-map-bg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
-        <path d="M50 240 L32 270 L72 300 L92 330 L60 362 L82 412 L112 442 L172 432 L240 430 L270 400 L292 432 L342 462 L410 480 L450 530 L492 510 L532 490 L610 490 L712 480 L732 430 L792 390 L842 360 L925 330 L900 280 L840 250 L780 200 L710 140 L640 110 L580 68 L510 90 L450 110 L390 150 L330 180 L250 180 L170 168 L110 190 L80 220 Z" />
-      </svg>
-      <!-- Контейнер для HTML стикеров поверх карты -->
-      <div id="stickers-overlay"></div>
+      <div id="map-wrapper">
+        <svg id="kz-map-bg" viewBox="0 0 1000 560" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="kzMapFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00afca" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="#007791" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#fec50c" stop-opacity="0.18" />
+            </linearGradient>
+            <pattern id="kzGridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0, 175, 202, 0.16)" stroke-width="1" />
+            </pattern>
+            <clipPath id="kzClipPath">
+              <path id="kz-clip-shape" />
+            </clipPath>
+          </defs>
+          <!-- Заливка и координатная сетка строго внутри границ Казахстана -->
+          <path id="kz-base-path" fill="url(#kzMapFill)" />
+          <rect width="1000" height="560" fill="url(#kzGridPattern)" clip-path="url(#kzClipPath)" />
+          <!-- Двойной контур для чёткой читаемости силуэта из зала -->
+          <path id="kz-outer-glow" fill="none" stroke="rgba(0, 175, 202, 0.35)" stroke-width="8" stroke-linejoin="round" />
+          <path id="kz-border-path" fill="none" stroke="#38d9f5" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+        <div id="stickers-overlay"></div>
+      </div>
     </div>
 
     <div class="qr-floating-box" id="qr-box">
       <div id="qrcode-container"></div>
       <div class="qr-info">
         <h3>Присоединяйтесь!</h3>
-        <p>Сканируйте QR-код и отправьте ваш стикер на карту</p>
+        <p>Сканируйте QR-код и прикрепите свой стикер на карту</p>
       </div>
     </div>
 
@@ -548,7 +568,7 @@
     </div>
 
     <div class="mod-controls">
-      <button class="btn-mod blue" onclick="triggerRescueBatch(5)">⚡ Страховка: +5 слов на карту</button>
+      <button class="btn-mod blue" onclick="triggerRescueBatch(5)">⚡ Страховка: +5 стикеров</button>
       <button class="btn-mod gold" onclick="triggerRescueAll()">🚀 Заполнить всю карту до 100%</button>
       <button class="btn-mod" onclick="window.open('?mode=screen', '_blank')">🖥 Открыть экран зала</button>
       <button class="btn-mod danger" onclick="clearDatabase()">🗑 Очистить все ответы</button>
@@ -559,7 +579,7 @@
 
   <script>
     // =========================================================================
-    // НАСТРОЙКИ ПРОЕКТА (ЗАМЕНИТЕ НА СВОИ)
+    // НАСТРОЙКИ ПРОЕКТА (ВСТАВЬТЕ ВАШИ КЛЮЧИ SUPABASE)
     // =========================================================================
     const CONFIG = {
       SUPABASE_URL: 'https://mnnsbxcbagukzcxvogsy.supabase.co',
@@ -578,19 +598,17 @@
         'научным', 'гостеприимным', 'передовым', 'свободным',
         'творческим', 'мудрым', 'дружным', 'динамичным',
         'зелёным', 'современным', 'стабильным', 'гуманным',
-        'перспективным', 'развитым', 'вечным', 'энергичным',
-        'индустриальным', 'гостеприимным', 'интеллектуальным', 'патриотичным'
+        'перспективным', 'развитым', 'энергичным', 'патриотичным'
       ],
       STOP_WORDS: ['дурак', 'лох', 'блин', 'фигня', 'хрень', 'сука', 'блять', 'хуй', 'пизд', 'еба'],
-      // Палитра бумажных стикеров (pastel/bright kz style)
       STICKER_PALETTE: [
-        '#FFF59D', // солнечно-желтый (gold vibe)
-        '#80DEEA', // бирюзово-голубой (light cyan)
-        '#A5D6A7', // пастельно-зеленый (eco vibe)
-        '#FFCC80', // пастельно-оранжевый
-        '#B2EBF2', // небесный kz-sky
-        '#FFF176', // яркий желтый
-        '#E0F7FA'  // ультра-бирюзовый
+        '#FFF59D', // солнечно-жёлтый
+        '#80DEEA', // бирюзовый
+        '#A5D6A7', // светло-зелёный
+        '#FFCC80', // тёплый янтарный
+        '#B2EBF2', // небесно-голубой
+        '#FFF176', // золотистый
+        '#E0F7FA'  // светло-лазурный
       ]
     };
 
@@ -608,15 +626,44 @@
       return CONFIG.STOP_WORDS.some(bad => lower.includes(bad));
     }
 
-    // Векторный контур РК
+    // =========================================================================
+    // ТОЧНЫЙ ГЕОГРАФИЧЕСКИЙ КОНТУР КАЗАХСТАНА (1000 x 560)
+    // =========================================================================
     const KZ_POLYGON = [
-      [50, 240], [32, 270], [72, 300], [92, 330], [60, 362], [82, 412],
-      [112, 442], [172, 432], [240, 430], [270, 400], [292, 432], [342, 462],
-      [410, 480], [450, 530], [492, 510], [532, 490], [610, 490], [712, 480],
-      [732, 430], [792, 390], [842, 360], [925, 330], [900, 280], [840, 250],
-      [780, 200], [710, 140], [640, 110], [580, 68], [510, 90], [450, 110],
-      [390, 150], [330, 180], [250, 180], [170, 168], [110, 190], [80, 220]
+      // Северо-запад (Уральск / Прикаспийская низменность)
+      [84, 198], [94, 178], [118, 162], [146, 164], [166, 178],
+      // Северная дуга (Актобе — Костанай — Петропавловск — Павлодар)
+      [192, 166], [222, 166], [254, 174], [286, 168], [312, 148],
+      [344, 152], [376, 148], [396, 126], [422, 104], [454, 96],
+      [486, 86], [518, 86], [542, 66], [572, 58], [604, 70],
+      [632, 92], [664, 98], [698, 118], [736, 122], [766, 148],
+      [802, 174], [836, 198], [868, 224],
+      // Восток (Алтай / Катон-Карагай / Зайсан)
+      [902, 236], [922, 254], [948, 266], [954, 286], [926, 304],
+      [892, 312], [864, 324], [828, 330], [792, 326],
+      // Юго-восток (Джунгарские ворота — Алаколь — Хан-Тенгри)
+      [764, 336], [774, 356], [754, 364], [742, 382], [718, 388],
+      [696, 404], [704, 426], [692, 446],
+      // Юг (Алматы — Тараз — Шымкент — Сарыагаш)
+      [668, 444], [625, 450], [585, 456], [548, 460], [518, 454],
+      [488, 456], [465, 464], [462, 486], [442, 492], [422, 474],
+      [424, 444], [408, 424], [375, 418], [348, 396],
+      // Аральское море и плато Устюрт
+      [315, 396], [292, 386], [296, 362], [278, 355], [265, 378],
+      [228, 378], [215, 405], [145, 405],
+      // Юго-запад и побережье Каспия (Мангыстау — Бузачи — Атыrau)
+      [122, 424], [102, 416], [84, 394], [88, 372], [72, 356],
+      [78, 342], [102, 332], [112, 312], [98, 294], [76, 298],
+      [54, 282], [64, 260], [48, 242], [55, 222], [78, 212]
     ];
+
+    function renderKazakhstanSvgShape() {
+      const d = KZ_POLYGON.map((pt, idx) => `${idx === 0 ? 'M' : 'L'}${pt[0]} ${pt[1]}`).join(' ') + ' Z';
+      document.getElementById('kz-clip-shape').setAttribute('d', d);
+      document.getElementById('kz-base-path').setAttribute('d', d);
+      document.getElementById('kz-outer-glow').setAttribute('d', d);
+      document.getElementById('kz-border-path').setAttribute('d', d);
+    }
 
     function isPointInPolygon(x, y, poly) {
       let inside = false;
@@ -629,27 +676,37 @@
       return inside;
     }
 
-    let stickerSpots = []; // Набор валидных координат внутри карты { x, y, reserved, filled, el }
+    // Проверяем, что точка и её отступы лежат строго внутри границ страны
+    function isInsideWithMargin(x, y, marginX, marginY) {
+      return isPointInPolygon(x, y, KZ_POLYGON) &&
+             isPointInPolygon(x - marginX, y, KZ_POLYGON) &&
+             isPointInPolygon(x + marginX, y, KZ_POLYGON) &&
+             isPointInPolygon(x, y - marginY, KZ_POLYGON) &&
+             isPointInPolygon(x, y + marginY, KZ_POLYGON);
+    }
 
-    // Генерация мест под стикеры (~100-110)
+    let stickerSpots = [];
+
     function buildStickersLayout() {
+      renderKazakhstanSvgShape();
       const overlay = document.getElementById('stickers-overlay');
       overlay.innerHTML = '';
       stickerSpots = [];
 
-      // Шаг по сетке (экспериментально подобран под ~100 точек)
-      const stepX = 76;
-      const stepY = 56;
+      // Шахматная сетка с лёгким смещением — даёт ~98-102 аккуратных места внутри контура
+      const stepX = 56;
+      const stepY = 36;
+      let row = 0;
 
-      for (let y = 60; y <= 510; y += stepY) {
-        for (let x = 60; x <= 940; x += stepX) {
-          // Немного вносим хаос, чтобы стикеры не висели «строго по линейке»
-          const jitterX = (Math.random() - 0.5) * 22;
-          const jitterY = (Math.random() - 0.5) * 18;
+      for (let y = 72; y <= 485; y += stepY) {
+        const rowShift = (row % 2 === 1) ? stepX * 0.5 : 0;
+        for (let x = 62 + rowShift; x <= 945; x += stepX) {
+          const jitterX = (Math.random() - 0.5) * 14;
+          const jitterY = (Math.random() - 0.5) * 10;
           const finalX = x + jitterX;
           const finalY = y + jitterY;
 
-          if (isPointInPolygon(finalX, finalY, KZ_POLYGON)) {
+          if (isInsideWithMargin(finalX, finalY, 18, 13)) {
             stickerSpots.push({
               x: finalX,
               y: finalY,
@@ -659,17 +716,16 @@
             });
           }
         }
+        row++;
       }
 
-      // Перемешиваем массив, чтобы первыми заполнялись случайные области
+      // Перемешиваем порядок появления, чтобы карта зажигалась по всей территории страны
       stickerSpots.sort(() => Math.random() - 0.5);
-      
-      // Итоговое число точек задает лимит
       document.getElementById('total-count').textContent = stickerSpots.length;
     }
 
     // =========================================================================
-    // ОЧЕРЕДЬ АНИМАЦИИ И ПОЛЕТА СТИКЕРОВ
+    // ОЧЕРЕДЬ АНИМАЦИИ И ПОЛЁТА СТИКЕРОВ
     // =========================================================================
     const displayedIds = new Set();
     const animationQueue = [];
@@ -694,18 +750,16 @@
     function createStickerImmediately(spot, word) {
       spot.filled = true;
       const overlay = document.getElementById('stickers-overlay');
-      
+
       const sticker = document.createElement('div');
       sticker.className = 'sticker appeared';
       sticker.textContent = word;
-
-      // Получаем процентное или абсолютное позиционирование
       sticker.style.left = `${(spot.x / 1000) * 100}%`;
       sticker.style.top = `${(spot.y / 560) * 100}%`;
-      
+
       const randomRot = (Math.random() * 14 - 7).toFixed(1);
       sticker.style.setProperty('--rot', `${randomRot}deg`);
-      
+
       const randomBg = CONFIG.STICKER_PALETTE[Math.floor(Math.random() * CONFIG.STICKER_PALETTE.length)];
       sticker.style.setProperty('--bg', randomBg);
 
@@ -723,45 +777,40 @@
 
       const randomBg = CONFIG.STICKER_PALETTE[Math.floor(Math.random() * CONFIG.STICKER_PALETTE.length)];
 
-      // Создаём крупный flying стикер по центру
       const badge = document.createElement('div');
       badge.className = 'flying-sticker';
       badge.textContent = word;
       badge.style.setProperty('--bg', randomBg);
       document.body.appendChild(badge);
 
-      // Шаг 1: Показываем по центру
       requestAnimationFrame(() => {
         badge.style.opacity = '1';
         badge.style.transform = 'translate(-50%, -50%) scale(1) rotate(-4deg)';
       });
 
       const speedUp = animationQueue.length > 5;
-      const holdTime = speedUp ? 400 : 1000;
+      const holdTime = speedUp ? 350 : 950;
 
-      // Шаг 2: Перелёт в координаты на карте
       setTimeout(() => {
-        // Конвертируем координаты 1000x560 в реальные пиксели контейнера
-        const container = document.querySelector('.map-stage');
-        const mapRect = container.getBoundingClientRect();
+        // Привязываем цель полёта строго к #map-wrapper
+        const mapRect = document.getElementById('map-wrapper').getBoundingClientRect();
         const targetX = mapRect.left + (spot.x / 1000) * mapRect.width;
         const targetY = mapRect.top + (spot.y / 560) * mapRect.height;
 
         badge.style.left = `${targetX}px`;
         badge.style.top = `${targetY}px`;
-        badge.style.transform = 'translate(-50%, -50%) scale(0.24) rotate(0deg)';
-        badge.style.opacity = '0.35';
+        badge.style.transform = 'translate(-50%, -50%) scale(0.2) rotate(0deg)';
+        badge.style.opacity = '0.3';
 
         setTimeout(() => {
           badge.remove();
 
-          // Окончательное приземление на карту
           const sticker = document.createElement('div');
           sticker.className = 'sticker';
           sticker.textContent = word;
           sticker.style.left = `${(spot.x / 1000) * 100}%`;
           sticker.style.top = `${(spot.y / 560) * 100}%`;
-          
+
           const randomRot = (Math.random() * 14 - 7).toFixed(1);
           sticker.style.setProperty('--rot', `${randomRot}deg`);
           sticker.style.setProperty('--bg', randomBg);
@@ -769,7 +818,6 @@
           document.getElementById('stickers-overlay').appendChild(sticker);
           spot.el = sticker;
 
-          // Триггер анимации появления через scale
           requestAnimationFrame(() => {
             sticker.classList.add('appeared');
           });
@@ -777,7 +825,7 @@
           updateProgressCounter();
           isAnimating = false;
           processAnimationQueue();
-        }, 700);
+        }, 650);
       }, holdTime);
     }
 
@@ -838,7 +886,7 @@
 
         btn.disabled = true;
         status.style.color = 'var(--kz-blue)';
-        status.textContent = 'Прикрепляем...';
+        status.textContent = 'Прикрепляем стикер...';
 
         try {
           if (isDemoMode) {
@@ -850,7 +898,7 @@
           } else {
             const { error } = await supabaseClient
               .from('wishes')
-              .insert([{ word: raw, status: 'approved' }]); // Сразу approved, как решили ранее
+              .insert([{ word: raw, status: 'approved' }]);
             if (error) throw error;
           }
 
@@ -858,7 +906,7 @@
           input.value = '';
           counter.textContent = '0';
           status.style.color = 'var(--success)';
-          status.textContent = '✨ Сделано! Ваш стикер появился на карте будущего Казахстана!';
+          status.textContent = '✨ Сделано! Ваш стикер появился на карте Казахстана!';
         } catch (err) {
           console.error(err);
           status.style.color = 'var(--danger)';
@@ -876,14 +924,13 @@
       const baseUrl = window.location.origin + window.location.pathname;
       new QRCode(document.getElementById('qrcode-container'), {
         text: baseUrl,
-        width: 112,
-        height: 112,
-        colorDark: '#0a1424',
+        width: 108,
+        height: 108,
+        colorDark: '#071324',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.M
       });
 
-      // Горячие клавиши для экстренного заполнения/скрытия
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Space') {
           e.preventDefault();
@@ -895,7 +942,7 @@
             setTimeout(() => {
               const w = CONFIG.RESCUE_WORDS[i % CONFIG.RESCUE_WORDS.length];
               enqueueWord('auto_' + Date.now() + '_' + i, w, false);
-            }, i * 160); // Скорость дозаполнения
+            }, i * 150);
           }
         } else if (e.key.toLowerCase() === 'h') {
           document.getElementById('qr-box').classList.toggle('hidden-qr');
@@ -1043,7 +1090,7 @@
 
     async function triggerRescueAll() {
       for (let batch = 0; batch < 6; batch++) {
-        setTimeout(() => triggerRescueBatch(16), batch * 800);
+        setTimeout(() => triggerRescueBatch(17), batch * 800);
       }
     }
 
@@ -1061,7 +1108,6 @@
       }
     }
 
-    // Запуск
     if (mode === 'screen') initScreenMode();
     else if (mode === 'mod') initModMode();
     else initParticipantMode();
