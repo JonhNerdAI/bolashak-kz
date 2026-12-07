@@ -509,8 +509,8 @@
         <h1>Болашақ Қазақстан • Будущее Казахстана</h1>
         <p>«Я хочу видеть Казахстан будущего…» — интерактивная карта стикеров</p>
       </div>
-      <div class="stats-pill">
-        <div class="count"><span id="filled-count">0</span> / <span id="total-count">100</span></div>
+      <div class="stats-pill" style="text-align: center;">
+        <div class="count"><span id="filled-count">0</span></div>
         <div class="label">Стикеров на карте</div>
       </div>
     </div>
@@ -747,7 +747,6 @@ function buildStickersLayout() {
       }
 
       stickerSpots.sort(() => Math.random() - 0.5);
-      document.getElementById('total-count').textContent = stickerSpots.length;
     }
 
     // Оформление крупного текста стикера без разрыва слов посередине
