@@ -970,14 +970,14 @@ function styleStickerContent(el, word) {
       buildStickersLayout();
 
       const baseUrl = window.location.origin + window.location.pathname;
-      new QRCode(document.getElementById('qrcode-container'), {
-        text: baseUrl,
-        width: 108,
-        height: 108,
-        colorDark: '#071324',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
-      });
+  new QRCode(document.getElementById('qrcode-container'), {
+     text: baseUrl,
+     width: 138,
+     height: 138,
+     colorDark: '#071324',
+     colorLight: '#ffffff',
+     correctLevel: QRCode.CorrectLevel.M
+   });
 
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Space') {
