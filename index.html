@@ -938,7 +938,7 @@ function styleStickerContent(el, word) {
 
         try {
           if (isDemoMode) {
-            const fakeItem = { id: Date.now(), word: raw, status: 'approved' };
+            const fakeItem = { id: Date.now(), word: raw, status: 'pending' };
             const store = JSON.parse(localStorage.getItem('kz_demo_wishes') || '[]');
             store.push(fakeItem);
             localStorage.setItem('kz_demo_wishes', JSON.stringify(store));
@@ -1057,30 +1057,42 @@ function styleStickerContent(el, word) {
         return;
       }
 
-      const { data } = await supabaseClient
-        .from('wishes')
-        .select('*')
-        .order('id', { ascending: false });
+const { data } = await supabaseClient
+     .from('wishes')
+     .select('*')
+     .order('id', { ascending: false });
 
-      if (data) {
-        allWishes = data;
-        renderModList();
-      }
+   if (data) {
+     allWishes = data;
+     if (document.getElementById('auto-approve-toggle').checked) {
+       for (const item of allWishes.filter(w => w.status === 'pending')) {
+         if (!containsStopWord(item.word)) {
+           await setWishStatus(item.id, 'approved');
+         }
+       }
+     }
+     renderModList();
+   }
 
-      supabaseClient
-        .channel('mod:wishes')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'wishes' }, async payload => {
-          if (payload.eventType === 'INSERT') {
-            allWishes.unshift(payload.new);
-          } else if (payload.eventType === 'UPDATE') {
-            const idx = allWishes.findIndex(w => w.id === payload.new.id);
-            if (idx !== -1) allWishes[idx] = payload.new;
-          } else if (payload.eventType === 'DELETE') {
-            allWishes = allWishes.filter(w => w.id !== payload.old.id);
-          }
-          renderModList();
-        })
-        .subscribe();
+   supabaseClient
+     .channel('mod:wishes')
+     .on('postgres_changes', { event: '*', schema: 'public', table: 'wishes' }, async payload => {
+       if (payload.eventType === 'INSERT') {
+         const row = payload.new;
+         allWishes.unshift(row);
+         const autoApprove = document.getElementById('auto-approve-toggle').checked;
+         if (autoApprove && !containsStopWord(row.word)) {
+           await setWishStatus(row.id, 'approved');
+         }
+       } else if (payload.eventType === 'UPDATE') {
+         const idx = allWishes.findIndex(w => w.id === payload.new.id);
+         if (idx !== -1) allWishes[idx] = payload.new;
+       } else if (payload.eventType === 'DELETE') {
+         allWishes = allWishes.filter(w => w.id !== payload.old.id);
+       }
+       renderModList();
+     })
+     .subscribe();
     }
 
     function renderModList() {
